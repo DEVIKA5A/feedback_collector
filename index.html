@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Collector</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">F</div>
+      <span>FeedbackHub</span>
+    </div>
+    <div class="nav-right">
+      <div class="nav-counter" id="navCounter">0 responses</div>
+      <button class="theme-btn" id="themeBtn">🌙</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-blob"></div>
+    <div class="hero-blob hero-blob2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Share Your Experience</div>
+      <h1 class="hero-title">We Value Your<br /><span class="highlight">Feedback</span></h1>
+      <p class="hero-desc">Your thoughts help us grow. Submit feedback and see what others are saying.</p>
+    </div>
+  </section>
+
+  <main class="main-wrapper">
+
+    <div class="form-card">
+      <div class="form-card-header">
+        <h2>Submit Feedback</h2>
+        <p>Fill in the details below</p>
+      </div>
+      <div class="form-body">
+
+        <div class="field">
+          <label for="nameInput">Full Name <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="nameInput" placeholder="e.g. DEVIKA A" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="msgInput">Your Feedback <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon top-icon">💬</span>
+            <textarea id="msgInput" rows="4" placeholder="Write your feedback here..."></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Rating (Optional)</label>
+          <div class="star-row" id="starRow">
+            <span class="star" data-v="1">★</span>
+            <span class="star" data-v="2">★</span>
+            <span class="star" data-v="3">★</span>
+            <span class="star" data-v="4">★</span>
+            <span class="star" data-v="5">★</span>
+          </div>
+          <span class="star-label" id="starLabel">Tap to rate</span>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" onclick="submitFeedback()">
+          <span id="btnText">Submit Feedback</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <div class="status-box" id="statusBox"></div>
+      </div>
+    </div>
+
+    <div class="feedbacks-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 class="section-title">All Feedbacks</h2>
+          <span class="count-pill" id="countPill">0</span>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchBox" placeholder="Search feedbacks..." />
+        </div>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-emoji">💭</div>
+        <h3>No feedbacks yet</h3>
+        <p>Be the first to share your thoughts!</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>Built with Node.js &nbsp;·&nbsp; Express.js &nbsp;·&nbsp; MongoDB &nbsp;|&nbsp; Feedback Collector © 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
